@@ -4139,14 +4139,9 @@ function closeNav() {
 
 	$('.form-ass').submit(function(e){
     e.preventDefault();
-    let valeur_transfere = "formulaire_lead";
-    if ($('input[name=reponse_3]:checked').val() == 'Oui')
-    {
-    	valeur_transfere = "formulaire_micro_entrepreneur";
-    }    
     dataLayer.push({
-      "event": valeur_transfere,
-    });      
+      "event": "formulaire_lead",
+    });    
   });
 
 } catch (e) { console.error("[lp2site] script 1 en échec :", e); }
