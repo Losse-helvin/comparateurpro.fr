@@ -3,71 +3,58 @@
 Date : 2026-12-03
 Branche : `arena/3fd27027-comparateurpro-fr`
 
-## Contexte
+## Modifications (cette demande)
 
-La V2 est une **landing page complète** avec **son propre formulaire**
-(formName `gestion-de-patrimoine-v2-formly`, distinct de la V1). Son
-**design UI/UX est inspiré de `assurance-tns-pro-v2-adw`** comme exemple de
-base : logo en haut, encadré de contact (« Vous êtes conseiller ?
-Contactez-nous »), formulaire encadré, structure claire.
+### V1 (`gestion-de-patrimoine/`)
+1. **Logo ComparateurPro à gauche en haut** — `.pat-header` passe de
+   `justify-content: flex-end` à `justify-content: flex-start` (logo à
+   gauche, en haut de page).
+2. **Corrigé la responsive du bouton « Suivant »** — le bouton utilisait
+   `flex: 1` sans `min-width: 0`, ce qui pouvait causer un overflow sur
+   mobile si le texte est long. Ajout de `flex: 1 1 auto; min-width: 0;`
+   et `flex-wrap: wrap` sur `.pat-boutons`. Le bouton reste lisible et
+   pleine largeur sur mobile.
 
-## Modifications apportées (cette demande)
+### V2 (`gestion-de-patrimoine-v2/`)
+**Copié le LP « assurance-professionnelle-tns-v2 » comme template de
+référence.** La V2 reprend la structure et le design de ce template :
+- `style.css` — CSS complet du template (173 KB).
+- `lead-handler.js`, `verification-sms.js`, `mobile-ux.js`, `script.js`,
+  `fonts-global.css`, `fonts/` — copiés du template.
+- Images du template copiées (`1_1.png`, `2_1.png`, `3_1.png`, `4.avif`,
+  `hero-background.jpg`, logo, favicon).
+- `index.html` — **structure du template** : logo en haut à gauche
+  (`.logo-assurance-professionnelle`), background (`.background-assurance-
+  professionel`), formulaire (`.formulaire-iard rc-pro-adw`), carrousel,
+  sections de contenu (`content-1/2/4-assurance`), footer.
 
-1. **Chacun a son propre formulaire** — la V2 est une LP complète (plus
-   un wrapper + iframe). Elle possède son propre formulaire multi-étapes
-   (9 étapes, mêmes questions/réponses que la V1) avec `data-name` / `id`
-   distincts : `wf-form-gestion-patrimoine-v2-formly` et
-   `formName: 'gestion-de-patrimoine-v2-formly'`.
-2. **Corrigé le bouton de formulaire** — le bouton de soumission est un
-   `<input type="submit">`. CSS corrigé : `display: inline-flex` ne
-   s'applique pas aux inputs ; ajout d'une règle forçant
-   `display: block; width: 100%; appearance: none` pour `input[type="submit"]`.
-3. **Logo à droite et en haut** — `.pat-header` passe de
-   `justify-content: center` à `justify-content: flex-end` (logo à droite,
-   en haut de page). Appliqué sur la V1 et la V2.
-4. **Design UI/UX de `assurance-tns-pro-v2-adw`** — la V2 reprend la
-   structure de ce modèle : logo en haut, encadré de contact conseiller
-   (`v2-contact-avocat`), formulaire encadré, typographie Poppins. Pas de
-   GTM (point 4 conservé).
-
-## Fichiers V2
-
-```
-gestion-de-patrimoine-v2/
-├── index.html          ← LP complète : logo droite/haut, encadre contact, formulaire propre
-├── style.css           ← design inspiré assurance-tns-pro-v2-adw + bouton corrigé
-├── lead-handler.js     ← livraison CRM/Sheets (formName propre V2)
-├── verification-sms.js ← vérification SMS
-├── progression.js      ← barre de progression
-├── retour-formulaire.js← conservation des réponses
-├── script.js           ← bundle Webflow (bannière cookie)
-├── mobile-ux.js        ← UX mobile
-├── fonts-global.css, fonts/
-├── img/
-├── robots.txt, sitemap.xml
-└── RAPPORT-V2.md
-```
-
-## Points d'optimisation conservés
-
-- **Point 1** images optimisées (hero/accompagnement + srcset) — V1 et V2.
-- **Point 2** pied de page © 2026 — V1 et V2.
-- **Point 3** contextes + design (Android + PC) — V1 et V2.
-- **Point 4** GTM + IDs de clic retirés — V1 et V2 (aucun GTM dans les deux).
-- **Point 5** formulaire en haut sur mobile — V1 et V2.
-- **Point 6** V2 créée, avec le **point 3** appliqué (design
-  `assurance-tns-pro-v2-adw`).
+**Adaptations apportées au template :**
+- **Formulaire gestion-de-patrimoine** — le formulaire multi-étapes
+  (9 étapes, questions/réponses patrimoine, conditionnalité Q4→Q4a) est
+  adapté aux classes CSS du template (`titre-assurance-iard`,
+  `radio-btn iard-mobile`, `etape-bouton assurance-iard`,
+  `bouton-precedent/suivant rc-pro`, `button-83 rc-pro`,
+  `bouton-valider rc-pro`).
+- **FormName propre** — `gestion-de-patrimoine-v2-formly` (chaque LP a
+  son formulaire), `id` : `wf-form-gestion-patrimoine-v2-formly`.
+- **GTM retiré** (point 4) — loader GTM-WMVZJKS, Consent Mode et
+  `<noscript>` retirés du HTML.
+- **Pied de page © 2026** — le template était en © 2025, mis à 2026.
+- **Contenu adapté** — titre hero, sections et textes orientés gestion de
+  patrimoine (optimisation, retraite, investissement, transmission).
+- **Bouton submit corrigé** — `.bouton-valider` du template a
+  `width: 100px` (trop petit pour un submit). Ajout d'une règle
+  `input[type="submit"].bouton-valider` avec `width: 100%`,
+  `min-height`, `appearance: none`.
 
 ## Tests
-
 - `tests/gestion-patrimoine.test.cjs` : **10/10 pass** (V1).
 - `tests/gestion-patrimoine-v2.test.cjs` : **7/7 pass** (V2 : LP complète,
-  formulaire propre, pas de GTM, design tns-pro-v2-adw, logo droite/haut,
+  formulaire propre, pas de GTM, design template, logo gauche/haut,
   bouton, soumission CRM/Sheets, footer 2026).
 - Serveur HTTP local : ressources V1 + V2 → **200**.
 
 ## Blocker (inchangé)
-
 `formId` vide dans `lead-handler.js` (V1 et V2) : créer les formes
 « Gestion de patrimoine » et « Gestion de patrimoine V2 » dans le CRM
 HelloLead avant soumission réelle. Aucun `formId` inventé.

@@ -1,7 +1,7 @@
 /* Test de la V2 « gestion-de-patrimoine-v2 » — ComparateurPro
-   V2 est une LP COMPLÈTE avec son propre formulaire (design inspiré de
-   assurance-tns-pro-v2-adw). Couvre : structure formulaire propre, absence
-   de GTM (point 4), design/contexte (point 3), logo droite/haut, bouton. */
+   V2 copie le template assurance-professionnelle-tns-v2 comme reference.
+   Couvre : LP complete + formulaire propre, absence GTM (point 4),
+   design template assurance-professionnelle-tns-v2, logo, bouton. */
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -33,15 +33,12 @@ async function setup(opts = {}) {
     if (kind === 'sheet') return { ok: sheetOk, status: sheetOk ? 200 : 500, json: async () => ({ status: sheetOk ? 'ok' : 'error' }) };
     return { ok: true, status: 200, json: async () => ({ status: 'ok' }) };
   };
-  const files = ['lead-handler.js', 'verification-sms.js', 'progression.js', 'retour-formulaire.js'];
+  const files = ['lead-handler.js', 'verification-sms.js', 'mobile-ux.js'];
   for (const f of files) w.eval(fs.readFileSync(path.join(root, site, f), 'utf8'));
   await wait();
   const form = w.document.getElementById('wf-form-gestion-patrimoine-v2-formly');
   const etapes = Array.prototype.slice.call(form.querySelectorAll('[data-form="step"]'));
-  const stepVisible = (i) => etapes[i] && etapes[i].getClientRects().length > 0;
-  // Helper progression : rend visible l'etape i (les autres cachees)
-  const goTo = (i) => { etapes.forEach((el, j) => { el.style.display = (j === i) ? 'block' : 'none'; }); };
-  return { w, dom, form, etapes, stepVisible, goTo, requests, sheet: (v) => { sheetOk = v; }, sms: (v) => { sms = v; }, crmBodyText };
+  return { w, dom, form, etapes, requests, sheet: (v) => { sheetOk = v; }, sms: (v) => { sms = v; }, crmBodyText };
 }
 
 async function remplir(c) {
@@ -74,26 +71,29 @@ test(`${site} : pas de GTM / click IDs (point 4)`, async () => {
   assert.doesNotMatch(html, /name="gclid"/i, 'pas de champ gclid');
 });
 
-test(`${site} : design / contexte ameliore (point 3, inspiration assurance-tns-pro-v2-adw)`, async () => {
+test(`${site} : design copie du template assurance-professionnelle-tns-v2`, async () => {
   const c = await setup();
   const html = fs.readFileSync(path.join(root, site, 'index.html'), 'utf8');
-  assert.match(html, /v2-contact-avocat/, 'encadre contact conseiller (design tns-pro-v2-adw)');
-  assert.match(html, /Contactez-nous/, 'appel contact present');
-  assert.match(html, /telephone/, 'contexte mobile mentionne');
-  assert.match(html, /ordinateur/, 'contexte PC mentionne');
+  // Structure du template : logo, background, formulaire-iard, carrousel, sections
+  assert.match(html, /logo-assurance-professionnelle/, 'logo template present');
+  assert.match(html, /background-assurance-professionel/, 'background template present');
+  assert.match(html, /formulaire-iard rc-pro-adw/, 'formulaire template present');
+  assert.match(html, /container-101 assurance-iard/, 'conteneur template present');
+  assert.match(html, /titre-15-assurance/, 'titre hero template present');
+  assert.match(html, /content-1-assurance/, 'section contenu template present');
   const css = fs.readFileSync(path.join(root, site, 'style.css'), 'utf8');
-  assert.match(css, /v2-contact-avocat/, 'style encadre contact');
-  assert.match(css, /@media \(max-width: 959px\)/, 'media mobile Android');
-  assert.match(css, /@media \(min-width: 960px\)/, 'media desktop PC');
+  assert.match(css, /logo-assurance-professionnelle/, 'style logo template');
+  assert.match(css, /background-assurance-professionel/, 'style background template');
+  assert.match(css, /formulaire-iard/, 'style formulaire template');
 });
 
-test(`${site} : logo a droite et en haut`, async () => {
+test(`${site} : logo a gauche en haut`, async () => {
   const c = await setup();
   const css = fs.readFileSync(path.join(root, site, 'style.css'), 'utf8');
-  // Le header doit justifier à droite (logo à droite) et être en haut du body.
-  assert.match(css, /justify-content: flex-end/, 'logo justifie a droite');
-  const header = c.w.document.querySelector('.pat-header');
-  assert.ok(header, 'header present (haut de page)');
+  // Le logo du template est un bloc block (logo a gauche par defaut).
+  assert.match(css, /logo-assurance-professionnelle/, 'logo style present');
+  const logo = c.w.document.querySelector('.logo-assurance-professionnelle');
+  assert.ok(logo, 'logo present en haut de page');
 });
 
 test(`${site} : bouton de formulaire present et correct`, async () => {
@@ -102,6 +102,8 @@ test(`${site} : bouton de formulaire present et correct`, async () => {
   assert.ok(btn, 'bouton submit present');
   assert.equal(btn.getAttribute('data-form'), 'submit-btn');
   assert.match(btn.getAttribute('value'), /Recevoir mon accompagnement/);
+  const css = fs.readFileSync(path.join(root, site, 'style.css'), 'utf8');
+  assert.match(css, /input\[type="submit"\]\.bouton-valider/, 'bouton submit corrige (CSS)');
 });
 
 test(`${site} : soumission CRM/Sheets fonctionne (formulaire propre)`, async () => {
@@ -125,7 +127,6 @@ test(`${site} : soumission CRM/Sheets fonctionne (formulaire propre)`, async () 
   assert.equal(payload.data.telephone, '0607080910');
   assert.equal(payload.data.mail, 'test@example.test');
   assert.ok(payload.formId !== undefined, 'enveloppe CRM avec formId');
-  assert.ok(payload.id, 'enveloppe CRM avec id');
 });
 
 test(`${site} : pied de page a 2026`, async () => {

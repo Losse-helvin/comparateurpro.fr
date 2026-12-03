@@ -4,10 +4,6 @@
    ---------------------------------------------------------------------
    - CRM production HelloLead : enveloppe { payload: { formId, id,
      data } }, transport "nocors" (sendBeacon/fetch text/plain) ou "cors".
-   - LP "gestion-de-patrimoine" : formId a enregistrer dans HelloLead
-     (creer le formulaire "Gestion de patrimoine" cote CRM avant mise en
-     production ; le transport est actif mais le lead ne sera lie au
-     formulaire CRM que une fois le formId renseigne).
    - Google Sheets (Apps Script partage AGV/AMR) : champs plats
      form-urlencoded, reponse status:"ok" verifiee, mapping
      q1-q3 + solution + enjeu (recap autre_info_fj construit par scan
@@ -28,10 +24,10 @@ var UBE_CONFIG = {
   leadApiCredentials: 'omit',
   googleScriptUrl: 'https://script.google.com/macros/s/AKfycbwrbyCb9-cAmIRPGNvnb-aM-CkhQAerrkfP3_HSw-ewmThxsn4vbZt5daaq2aOnL01a1w/exec',
   sheetTimeoutMs: 15000,
-  formId: '',                // À enregistrer dans HelloLead : créer le formulaire « Gestion de patrimoine » côté CRM
+  formId: 'e95248068762494n',          // a confirmer/enregistrer cote CRM
   formName: 'gestion-de-patrimoine-v2-formly',
   source: '',                   // révision 10/11/2026 : vide si l'URL n'apporte rien
-  microField: '',  // champ radio auto-entrepreneur ('' = aucun — cette LP n'a pas de filtre micro-entrepreneur)
+  microField: "reponse_3",  // champ radio auto-entrepreneur ('' = aucun)
   publicLandingPath: '',
   debug: false
 };
@@ -83,17 +79,16 @@ var UBE_CONFIG = {
   var PAGE_URL_KEY = 'lp_tracking_page_url_v1';
   var PARENT_URL_KEY = 'lp_public_landing_url_v1';
   var PARENT_BRIDGE_CHANNEL = 'ubepro-assurance-v1';
-  var ALLOWED_PARENT_ORIGINS = ['https://www.comparateurpro.fr', 'https://gestion-de-patrimoine-v2.lp.comparateurpro.fr'];
+  var ALLOWED_PARENT_ORIGINS = ['https://www.comparateurpro.fr'];
   var parentBridgeNonce = '';
   var sending = false;
   var submissionId = makeId();
 
 
   /* ---- Collecte du tracking : SANS CONDITION DE CONSENTEMENT (révision 10/11/2026)
-     Le tracking URL (utm_*, ltm_*) et son envoi au CRM / Google Sheets s'exécutent
-     désormais quel que soit l'état du consentement. Aucune valeur par défaut : si
-     l'URL n'apporte rien, le champ reste vide. Le GTM et les IDs de clic ont été
-     retirés de cette landing page (point 4). */
+     Le tracking URL (utm_*, ltm_*, click IDs) et son envoi au CRM / Google Sheets /
+     GTM s'exécutent désormais quel que soit l'état du consentement. Aucune valeur
+     par défaut : si l'URL n'apporte rien, le champ reste vide. */
 
   var TRACKING_DEFS = [
     { key: 'source', aliases: ['ltm_source', 'utm_source', 'source'] },
@@ -110,8 +105,15 @@ var UBE_CONFIG = {
     { key: 'ltm_source', aliases: ['ltm_source', 'utm_source', 'source'] },
     { key: 'ltm_category', aliases: ['ltm_category', 'utm_category', 'categorie', 'category'] },
     { key: 'ltm_typ', aliases: ['ltm_typ', 'utm_typ', 'typ'] },
-    { key: 'ltm_user', aliases: ['ltm_user', 'utm_user', 'user'] }
+    { key: 'ltm_user', aliases: ['ltm_user', 'utm_user', 'user'] },
+    { key: 'gclid', aliases: ['gclid'] },
+    { key: 'gbraid', aliases: ['gbraid'] },
+    { key: 'wbraid', aliases: ['wbraid'] },
+    { key: 'msclkid', aliases: ['msclkid'] },
+    { key: 'fbclid', aliases: ['fbclid'] },
+    { key: 'ttclid', aliases: ['ttclid'] }
   ];
+  var CLICK_IDS = ['gclid', 'gbraid', 'wbraid', 'msclkid', 'fbclid', 'ttclid'];
 
   function clean(value, limit) {
     return String(value == null ? '' : value).replace(/\s+/g, ' ').trim().slice(0, limit || 500);
@@ -214,6 +216,7 @@ var UBE_CONFIG = {
       keys.forEach(function (key) {
         var n = key.toLowerCase();
         if (!analyticsGranted() && isAnalyticsUrlParam(n)) url.searchParams.delete(key);
+        if (!marketingGranted() && CLICK_IDS.indexOf(n) !== -1) url.searchParams.delete(key);
       });
       return url.href.slice(0, 2000);
     } catch (e) { return ''; }
@@ -507,20 +510,11 @@ var UBE_CONFIG = {
   function numerosQuestions() {
     var nums = [];
     var fields = form.querySelectorAll('input[type="hidden"][name^="question_"]');
-    /* LP « gestion-de-patrimoine » : la question 4a porte un suffixe alpha
-       (question_4a / reponse_4a). Accepter un suffixe alpha optionnel tout
-       en conservant l'ordre numérique (4a vient après 4). */
-    var reQuestion = /^question_(\d+(?:[a-z])?)$/;
     for (var i = 0; i < fields.length; i++) {
-      var m = (fields[i].name || '').match(reQuestion);
+      var m = (fields[i].name || '').match(/^question_(\d+)$/);
       if (m && nums.indexOf(m[1]) === -1) nums.push(m[1]);
     }
-    nums.sort(function (a, b) {
-      var na = parseInt(a, 10);
-      var nb = parseInt(b, 10);
-      if (na !== nb) return na - nb;
-      return a.localeCompare(b);
-    });
+    nums.sort(function (a, b) { return parseInt(a, 10) - parseInt(b, 10); });
     return nums;
   }
   function normalizePhone(value) {
@@ -531,6 +525,11 @@ var UBE_CONFIG = {
     return phone.replace(/\D/g, '');
   }
   function currentPhone() { return normalizePhone(textValue('telephone')); }
+  function versE164(digits) { return /^0[1-9]\d{8}$/.test(digits) ? '+33' + digits.slice(1) : digits; }
+  function estMicro(data) {
+    if (!CONFIG.microField) return false;
+    return String(data[CONFIG.microField] || '').trim().toLowerCase() === 'oui';
+  }
 
   function buildData() {
     rafraichirConsentement();
@@ -586,6 +585,11 @@ var UBE_CONFIG = {
         data.user_agent = clean(navigator.userAgent, 300);
         data.langue = clean(navigator.language || '', 20);
       }
+    }
+    if (marketingGranted()) {
+      CLICK_IDS.forEach(function (key) {
+        if (tracking[key]) data[key] = tracking[key];
+      });
     }
     return data;
   }
@@ -662,7 +666,7 @@ var UBE_CONFIG = {
     };
     ['user', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
       'utm_id', 'utm_category', 'utm_user', 'ltm_source', 'ltm_category', 'ltm_typ',
-      'ltm_user', 'page_url', 'page_referrer',
+      'ltm_user', 'gclid', 'msclkid', 'fbclid', 'page_url', 'page_referrer',
       'user_agent', 'langue'].forEach(function (key) {
       if (data[key]) sheetData[key] = data[key];
     });
@@ -688,6 +692,42 @@ var UBE_CONFIG = {
         return { state: 'ok', confirmed: true, response: json };
       });
     }).finally(function () { if (timer) window.clearTimeout(timer); });
+  }
+
+  /* ================= GTM ================= */
+  function pushLeadEvents(data) {
+    window.dataLayer = window.dataLayer || [];
+    var micro = estMicro(data);
+    var eventData = {
+      event: micro ? 'formulaire_micro_entrepreneur' : 'formulaire_lead',
+      form_id: CONFIG.formId,
+      form_name: CONFIG.formName,
+      lead_type: micro ? 'micro_entrepreneur' : 'standard',
+      telephone_verifie: data.telephone_verifie === 'oui'
+    };
+    if (analyticsGranted()) {
+      if (parentLandingUrlReceived) eventData.page_url = clean(trackedPageUrl || entryUrl, 1000);
+      eventData.categorie = clean(data.categorie || '', 200);
+      eventData.lead_source = clean(data.source || '', 200);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
+        'utm_category', 'utm_user', 'ltm_source', 'ltm_category', 'ltm_typ', 'ltm_user'].forEach(function (key) {
+        if (data[key]) eventData[key] = data[key];
+      });
+    }
+    if (marketingGranted()) {
+      CLICK_IDS.forEach(function (key) {
+        if (data[key]) eventData[key] = data[key];
+      });
+      eventData.user_data = {
+        email: data.mail || '',
+        phone_number: versE164(data.telephone || ''),
+        address: {
+          first_name: data.prenom || '', last_name: data.nom || '',
+          postal_code: data.code_postal || '', country: 'FR'
+        }
+      };
+    }
+    window.dataLayer.push(eventData);
   }
 
   /* ================= Soumission ================= */
@@ -814,6 +854,7 @@ var UBE_CONFIG = {
       if (!sheet.ok) debugLog('\u00c9chec du transport Google Sheets.', sheet.error);
       // Un beacon accepté ou une réponse opaque ne confirme pas la réception.
       if ((crm.ok && crm.result.confirmed) || (sheet.ok && sheet.result.confirmed)) {
+        pushLeadEvents(data);
         sauvegarderEtRediriger(data);
         showMerci();
       } else {
