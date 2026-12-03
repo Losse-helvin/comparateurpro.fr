@@ -1,0 +1,782 @@
+/* =====================================================================
+   style.css — Gestion de patrimoine (ComparateurPro)
+   Identité visuelle : reprend la palette ComparateurPro (rouge #9c1019,
+   bleu #0072cc, noir #323232, doré #f7d827) et le vocabulaire des
+   landing pages ComparateurPro (classes w-radio / w-input / w-button).
+   Mobile-first. Pas de framework.
+   ===================================================================== */
+
+/* ---------- Variables ---------- */
+:root {
+  --pat-rouge: #9c1019;
+  --pat-rouge-deep: #7e0c13;
+  --pat-bleu: #0072cc;
+  --pat-bleu-deep: #005999;
+  --pat-noir: #323232;
+  --pat-gris: #5b6675;
+  --pat-gris-clair: #eef1f5;
+  --pat-gris-bord: #d9dee6;
+  --pat-blanc: #ffffff;
+  --pat-dore: #f7d827;
+  --pat-font-titre: 'Oswald', 'Source Sans 3', sans-serif;
+  --pat-font-texte: 'Source Sans 3', sans-serif;
+}
+
+/* ---------- Base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body.body-patrimoine {
+  margin: 0;
+  font-family: var(--pat-font-texte);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--pat-noir);
+  background: var(--pat-blanc);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--pat-font-titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--pat-bleu);
+  text-decoration: none;
+}
+
+.pat-page {
+  overflow: hidden;
+}
+
+/* ---------- Header / logo ---------- */
+.pat-header {
+  display: flex;
+  justify-content: center;
+  padding: 20px 16px 8px;
+  background: var(--pat-blanc);
+}
+
+.pat-logo-link {
+  display: inline-flex;
+  max-width: 260px;
+}
+
+.pat-logo-link img {
+  width: 100%;
+}
+
+/* ---------- Hero ---------- */
+.pat-hero {
+  position: relative;
+  padding: 24px 16px 36px;
+  background: linear-gradient(180deg, #0b2b4d 0%, #0d3b66 45%, #0f4a80 100%);
+  overflow: hidden;
+}
+
+.pat-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.pat-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .28;
+}
+
+.pat-hero-grid {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  gap: 28px;
+}
+
+.pat-hero-left {
+  color: #f2f6fb;
+}
+
+.pat-eyebrow {
+  display: inline-block;
+  font-family: var(--pat-font-titre);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--pat-rouge);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.pat-eyebrow-dark {
+  background: var(--pat-rouge);
+  color: #fff;
+}
+
+.pat-heading {
+  font-size: 34px;
+  line-height: 1.12;
+  color: #fff;
+}
+
+.pat-clic {
+  color: var(--pat-dore);
+}
+
+.pat-paragraph {
+  margin: 16px 0 0;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: #e4ecf5;
+}
+
+.pat-bullets {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.pat-bullets li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.pat-bullets li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--pat-dore);
+  font-weight: 700;
+}
+
+/* ---------- Formulaire ---------- */
+.pat-form-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.pat-form-block {
+  background: var(--pat-blanc);
+  border-radius: 14px;
+  padding: 22px 20px;
+  box-shadow: 0 18px 48px rgba(7, 31, 58, .35);
+}
+
+.pat-progress {
+  margin-bottom: 16px;
+}
+
+.pat-progress-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--pat-gris-clair);
+  overflow: hidden;
+}
+
+.pat-progress-fill {
+  display: block;
+  height: 100%;
+  width: 11%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pat-rouge), #c0392b);
+  transition: width .35s ease;
+}
+
+.pat-progress-text {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pat-gris);
+}
+
+/* Étapes Webflow (runtime script.js) */
+.pat-step {
+  display: block;
+}
+
+.pat-step.hide-pat {
+  /* Masquage initial avant l'init du runtime Webflow (qui manipule
+     le style inline via jQuery show()/hide()). Pas de !important :
+     le runtime doit pouvoir écraser cette règle au moment du changement. */
+  display: none;
+}
+
+.etape-content {
+  animation: pat-fade-in .28s ease;
+}
+
+@keyframes pat-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.lp-parcours {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--pat-gris);
+}
+
+.lp-parcours strong {
+  font-weight: 700;
+  color: var(--pat-noir);
+}
+
+.pat-question {
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--pat-gris);
+  margin-bottom: 14px;
+}
+
+.pat-qtitle {
+  font-family: var(--pat-font-titre);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--pat-noir);
+  margin-bottom: 16px;
+}
+
+/* Listes de radios */
+.pat-radio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radio-btn {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--pat-gris-bord);
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--pat-blanc);
+  transition: border-color .15s ease, background .15s ease, transform .1s ease;
+}
+
+.radio-btn:hover {
+  border-color: var(--pat-rouge);
+}
+
+.radio-btn:active {
+  transform: scale(.99);
+}
+
+.radio-btn input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.w-form-formradioinput {
+  position: relative;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--pat-gris-bord);
+  border-radius: 50%;
+  margin-right: 12px;
+  background: var(--pat-blanc);
+  transition: border-color .15s ease;
+}
+
+.radio-btn input[type="radio"] + .w-form-formradioinput::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--pat-rouge);
+  transform: scale(0);
+  transition: transform .15s ease;
+}
+
+.radio-btn input[type="radio"]:checked + .w-form-formradioinput {
+  border-color: var(--pat-rouge);
+}
+
+.radio-btn input[type="radio"]:checked + .w-form-formradioinput::after {
+  transform: scale(1);
+}
+
+.radio-btn input[type="radio"]:checked ~ .w-form-label {
+  font-weight: 700;
+  color: var(--pat-rouge-deep);
+}
+
+.radio-button-label {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--pat-noir);
+  line-height: 1.3;
+}
+
+/* Champs texte / email */
+.pat-input,
+.email,
+.name,
+.phone {
+  width: 100%;
+  border: 1.5px solid var(--pat-gris-bord);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 16px;
+  font-family: var(--pat-font-texte);
+  color: var(--pat-noir);
+  background: var(--pat-blanc);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.pat-input:focus,
+.email:focus,
+.name:focus,
+.phone:focus {
+  outline: none;
+  border-color: var(--pat-rouge);
+  box-shadow: 0 0 0 3px rgba(156, 16, 25, .15);
+}
+
+.pat-input::placeholder,
+.email::placeholder,
+.name::placeholder,
+.phone::placeholder {
+  color: #9aa4b2;
+}
+
+.civilite-email {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.civilite-email-tel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.information-acheteur {
+  margin-bottom: 14px;
+}
+
+/* Boutons */
+.pat-boutons {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.pat-btn,
+.bouton-valider,
+.bouton-suivant {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-family: var(--pat-font-titre);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: background .15s ease, transform .1s ease, box-shadow .15s ease;
+}
+
+.pat-btn,
+.bouton-suivant,
+.bouton-valider {
+  background: var(--pat-rouge);
+  color: #fff;
+}
+
+.pat-btn:hover,
+.bouton-suivant:hover,
+.bouton-valider:hover {
+  background: var(--pat-rouge-deep);
+}
+
+.pat-btn:active,
+.bouton-suivant:active,
+.bouton-valider:active {
+  transform: scale(.98);
+}
+
+.pat-btn-prev,
+.bouton-precedent {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-family: var(--pat-font-titre);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--pat-gris-clair);
+  color: var(--pat-noir);
+  border: none;
+  transition: background .15s ease;
+}
+
+.pat-btn-prev:hover,
+.bouton-precedent:hover {
+  background: #e2e7ee;
+}
+
+.button-83 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-family: var(--pat-font-titre);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  background: var(--pat-rouge);
+  color: #fff;
+  transition: background .15s ease, transform .1s ease;
+}
+
+.button-83:hover {
+  background: var(--pat-rouge-deep);
+}
+
+/* Consentement */
+.titre-consentement {
+  margin: 14px 0 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--pat-gris);
+}
+
+.consentement-1 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.consentement-1 .radio-btn {
+  min-height: 42px;
+}
+
+.popup-consentement {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fdecec;
+}
+
+.popup-consentement.pat-visible {
+  display: block;
+}
+
+.titre-consnetement-2 {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--pat-rouge);
+}
+
+/* Messages de fin (runtime Webflow / lead-handler) */
+.success-message-23 {
+  display: none;
+  text-align: center;
+  padding: 26px 16px;
+  border-radius: 12px;
+  background: #e8f5e9;
+  color: #137333;
+}
+
+.success-message-23.w--redirected-display {
+  display: block;
+}
+
+.text-block-264 {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.bold-text-128 {
+  font-size: 21px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.pat-merci-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: #137333;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.w-form-fail {
+  display: none;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fdecec;
+  color: #c62828;
+  font-size: 14.5px;
+}
+
+.w-form-fail.w--redirected-display {
+  display: block;
+}
+
+/* ---------- Sections ---------- */
+.pat-fonctionnement,
+.pat-reassurance,
+.pat-accompagnement {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 44px 16px;
+}
+
+.pat-fonctionnement {
+  background: var(--pat-gris-clair);
+}
+
+.pat-section-head {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.pat-heading-dark {
+  font-size: 26px;
+  line-height: 1.15;
+  color: var(--pat-noir);
+  max-width: 760px;
+  margin: 12px auto 0;
+}
+
+.pat-steps-3 {
+  display: grid;
+  gap: 16px;
+}
+
+.pat-step-card,
+.pat-reas-card {
+  background: var(--pat-blanc);
+  border: 1px solid var(--pat-gris-bord);
+  border-radius: 12px;
+  padding: 22px 20px;
+  box-shadow: 0 4px 14px rgba(50, 50, 50, .05);
+}
+
+.pat-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--pat-rouge);
+  color: #fff;
+  font-family: var(--pat-font-titre);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.pat-step-title {
+  font-family: var(--pat-font-titre);
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  color: var(--pat-noir);
+  margin-bottom: 8px;
+}
+
+.pat-step-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--pat-gris);
+}
+
+.pat-reassurance-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.pat-reas-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e8f5e9;
+  color: #137333;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.pat-accompagnement {
+  background: var(--pat-gris-clair);
+}
+
+.pat-accomp-grid {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+
+.pat-accomp-img {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(7, 31, 58, .25);
+}
+
+.pat-accomp-img-el {
+  width: 100%;
+}
+
+.pat-paragraph-dark {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--pat-gris);
+}
+
+.pat-btn-light {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 20px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-family: var(--pat-font-titre);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--pat-noir);
+  color: #fff;
+  border: none;
+  transition: background .15s ease, transform .1s ease;
+}
+
+.pat-btn-light:hover {
+  background: #000;
+}
+
+/* ---------- Footer ---------- */
+.pat-footer {
+  padding: 26px 16px;
+  background: var(--pat-noir);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.titre-footer-assurance {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+.pat-footer a {
+  color: #d7dee7;
+  font-size: 13.5px;
+}
+
+.pat-footer a:hover {
+  color: #fff;
+}
+
+/* ---------- Tablette (≥ 640px) ---------- */
+@media (min-width: 640px) {
+  .pat-heading { font-size: 40px; }
+  .pat-steps-3 { grid-template-columns: repeat(3, 1fr); }
+  .pat-reassurance-grid { grid-template-columns: repeat(3, 1fr); }
+  .civilite-email-tel { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Desktop (≥ 960px) ---------- */
+@media (min-width: 960px) {
+  body.body-patrimoine { font-size: 17.5px; }
+  .pat-header { padding: 30px 24px 10px; }
+  .pat-logo-link { max-width: 300px; }
+  .pat-hero { padding: 40px 24px 64px; }
+  .pat-hero-grid {
+    grid-template-columns: 1fr 460px;
+    gap: 48px;
+    align-items: center;
+  }
+  .pat-heading { font-size: 52px; }
+  .pat-paragraph { font-size: 18px; }
+  .pat-form-block { padding: 30px 30px; }
+  .pat-question { font-size: 16px; }
+  .pat-qtitle { font-size: 21px; }
+  .pat-fonctionnement,
+  .pat-reassurance,
+  .pat-accompagnement { padding: 72px 24px; }
+  .pat-heading-dark { font-size: 32px; }
+  .pat-step-card,
+  .pat-reas-card { padding: 30px 26px; }
+  .pat-accomp-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+  .pat-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
