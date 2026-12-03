@@ -5,87 +5,69 @@ Branche : `arena/3fd27027-comparateurpro-fr`
 
 ## Contexte
 
-Création d'une **deuxième version (V2)** de la landing page « gestion de
-patrimoine » ComparateurPro, **modèlée sur `assurance-consultants-societe-conseil`**
-(architecture **wrapper + iframe + `bridge.js`**). Cette V2 est un wrapper
-qui **embarque la LP optimisée `gestion-de-patrimoine`** via un iframe et
-pilotée par un pont parent↔iframe.
+La V2 est une **landing page complète** avec **son propre formulaire**
+(formName `gestion-de-patrimoine-v2-formly`, distinct de la V1). Son
+**design UI/UX est inspiré de `assurance-tns-pro-v2-adw`** comme exemple de
+base : logo en haut, encadré de contact (« Vous êtes conseiller ?
+Contactez-nous »), formulaire encadré, structure claire.
 
-Le point **3 (amélioration contextes + design, Android + PC)** est appliqué
-à la V2 comme demandé.
+## Modifications apportées (cette demande)
 
-## Architecture
+1. **Chacun a son propre formulaire** — la V2 est une LP complète (plus
+   un wrapper + iframe). Elle possède son propre formulaire multi-étapes
+   (9 étapes, mêmes questions/réponses que la V1) avec `data-name` / `id`
+   distincts : `wf-form-gestion-patrimoine-v2-formly` et
+   `formName: 'gestion-de-patrimoine-v2-formly'`.
+2. **Corrigé le bouton de formulaire** — le bouton de soumission est un
+   `<input type="submit">`. CSS corrigé : `display: inline-flex` ne
+   s'applique pas aux inputs ; ajout d'une règle forçant
+   `display: block; width: 100%; appearance: none` pour `input[type="submit"]`.
+3. **Logo à droite et en haut** — `.pat-header` passe de
+   `justify-content: center` à `justify-content: flex-end` (logo à droite,
+   en haut de page). Appliqué sur la V1 et la V2.
+4. **Design UI/UX de `assurance-tns-pro-v2-adw`** — la V2 reprend la
+   structure de ce modèle : logo en haut, encadré de contact conseiller
+   (`v2-contact-avocat`), formulaire encadré, typographie Poppins. Pas de
+   GTM (point 4 conservé).
+
+## Fichiers V2
 
 ```
-gestion-de-patrimoine-v2/         ← wrapper (cette V2)
-├── index.html                    ← page wrapper : hero contexte + iframe + footer
-├── bridge.js                     ← pont parent↔iframe (protocole ubepro-assurance-v1)
-├── style.css                     ← design mobile-first (Android) + hiérarchie PC
-├── mobile-ux.js                  ← UX mobile partagée
-├── fonts-global.css, fonts/      ← typographie locale
-├── img/                          ← logo, favicon, webclip
-├── robots.txt, sitemap.xml       ← SEO
+gestion-de-patrimoine-v2/
+├── index.html          ← LP complète : logo droite/haut, encadre contact, formulaire propre
+├── style.css           ← design inspiré assurance-tns-pro-v2-adw + bouton corrigé
+├── lead-handler.js     ← livraison CRM/Sheets (formName propre V2)
+├── verification-sms.js ← vérification SMS
+├── progression.js      ← barre de progression
+├── retour-formulaire.js← conservation des réponses
+├── script.js           ← bundle Webflow (bannière cookie)
+├── mobile-ux.js        ← UX mobile
+├── fonts-global.css, fonts/
+├── img/
+├── robots.txt, sitemap.xml
 └── RAPPORT-V2.md
 ```
 
-- **`index.html`** : wrapper sans GTM (point 4). Il contient un hero de
-  contexte (mention explicite **téléphone / ordinateur**) et un iframe
-  `#lp-patrimoine-frame` pointant vers **`../gestion-de-patrimoine/`**
-  (la LP optimisée V1, déjà sur `main`).
-- **`bridge.js`** : adapté du modèle `assurance-consultants-societe-conseil`.
-  Même protocole **`ubepro-assurance-v1`** que la LP enfant parle déjà
-  (`gestion-de-patrimoine/lead-handler.js`). Il relaie :
-  - le **consentement** (consent-state) ;
-  - l'**URL d'attribution** (landing-url, avec filtrage par consentement) ;
-  - le **relais SMS** (`envoyer_code` / `verifier_code`) via
-    `https://mc.hellolead.pro/mon_compte/api/smspartner/envoi_code_verification.php`
-    (mécanisme existant, non inventé).
-- **`style.css`** : design mobile-first (Android) avec médias
-  `max-width: 959px`, et hiérarchie renforcée desktop (PC) avec
-  `min-width: 960px` — **point 3 appliqué**.
+## Points d'optimisation conservés
 
-## Cohérence avec la LP enfant
-
-- La LP `gestion-de-patrimoine` a été complétée pour **autoriser l'origine V2**
-  dans `ALLOWED_PARENT_ORIGINS` :
-  `https://gestion-de-patrimoine-v2.lp.comparateurpro.fr`.
-  Aucune autre LP existante n'a été modifiée.
-- La LP enfant parle déjà le protocole bridge (`bridge-ready` → `bridge-init`
-  nonce, `consent-state`, `landing-url`, `sms-request`), donc le wrapper
-  fonctionne sans duplication de code de lead.
-
-## Points d'optimisation appliqués (récapitulatif global)
-
-1. **Images générées + optimisées** — dans `gestion-de-patrimoine/img/`
-   (`hero-patrimoine.jpg` 1600×1067, `hero-patrimoine-800.jpg`,
-   `accompagnement-patrimoine.jpg` 1200×800, `accompagnement-patrimoine-640.jpg`),
-   avec `srcset`/`sizes`/`decoding="async"`.
-2. **Pied de page © 2026** — déjà à jour (V1 et V2).
-3. **Contextes + design améliorés (Android + PC)** — hero enrichi (téléphone /
-   ordinateur, points forts adaptés), CSS mobile renforcé (touch targets,
-   typographie) et hiérarchie desktop. Appliqué à la **V1** et à la **V2**.
-4. **GTM + clic retirés** — suppression du loader GTM-WMVZJKS, de la Consent
-   Mode, du `<noscript>` GTM, des champs cachés `gclid/msclkid/fbclid/
-   gbraid/wbraid/ttclid`, de la fonction `pushLeadEvents`/`dataLayer`, et des
-   IDs de clic du tracking. Le tracking **utm/ltm** (source CRM/Sheets) est
-   conservé. Le V2 est créé sans GTM.
-5. **Formulaire visible en premier et en haut sur mobile** — ordre inversé via
-   `order` dans un média mobile (`max-width: 959px`).
-6. **V2 créée** (wrapper + iframe + `bridge.js`) avec le **point 3** appliqué.
+- **Point 1** images optimisées (hero/accompagnement + srcset) — V1 et V2.
+- **Point 2** pied de page © 2026 — V1 et V2.
+- **Point 3** contextes + design (Android + PC) — V1 et V2.
+- **Point 4** GTM + IDs de clic retirés — V1 et V2 (aucun GTM dans les deux).
+- **Point 5** formulaire en haut sur mobile — V1 et V2.
+- **Point 6** V2 créée, avec le **point 3** appliqué (design
+  `assurance-tns-pro-v2-adw`).
 
 ## Tests
 
-- `tests/gestion-patrimoine.test.cjs` : **10/10 pass** (LP V1 : structure,
-  soumission CRM/Sheets, validation, SMS, honeypot, progression, tracking
-  sans GTM, conservation des réponses).
-- `tests/gestion-patrimoine-v2.test.cjs` : **6/6 pass** (V2 : wrapper +
-  iframe + bridge, absence de GTM, relais consentement, relais SMS,
-  design/contexte, footer 2026).
-- Serveur HTTP local : tous les ressources V2 et LP enfant renvoient **200**,
-  le `src` de l'iframe resolve vers la LP enfant.
+- `tests/gestion-patrimoine.test.cjs` : **10/10 pass** (V1).
+- `tests/gestion-patrimoine-v2.test.cjs` : **7/7 pass** (V2 : LP complète,
+  formulaire propre, pas de GTM, design tns-pro-v2-adw, logo droite/haut,
+  bouton, soumission CRM/Sheets, footer 2026).
+- Serveur HTTP local : ressources V1 + V2 → **200**.
 
 ## Blocker (inchangé)
 
-`formId` vide dans `gestion-de-patrimoine/lead-handler.js` : créer une forme
-« Gestion de patrimoine » dans le CRM HelloLead avant la soumission réelle.
-Aucun `formId` inventé.
+`formId` vide dans `lead-handler.js` (V1 et V2) : créer les formes
+« Gestion de patrimoine » et « Gestion de patrimoine V2 » dans le CRM
+HelloLead avant soumission réelle. Aucun `formId` inventé.

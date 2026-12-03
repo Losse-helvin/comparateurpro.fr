@@ -63,7 +63,8 @@ a {
 /* ---------- Header / logo ---------- */
 .pat-header {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
+  align-items: flex-start;
   padding: 20px 16px 8px;
   background: var(--pat-blanc);
 }
@@ -432,6 +433,20 @@ a {
 .bouton-suivant:active,
 .bouton-valider:active {
   transform: scale(.98);
+}
+
+/* Bouton soumission <input type="submit"> : inline-flex ne s'applique pas
+   aux inputs, on force un affichage bloc pleine largeur (bouton corrigé). */
+input[type="submit"].pat-btn,
+input[type="submit"].bouton-valider,
+.pat-btn[type="submit"],
+.bouton-valider[type="submit"] {
+  display: block;
+  width: 100%;
+  flex: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
 }
 
 .pat-btn-prev,
