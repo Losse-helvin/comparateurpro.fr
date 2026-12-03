@@ -16,24 +16,10 @@
   <script>!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
   <link href="img/favicon.png" rel="shortcut icon" type="image/x-icon">
   <link href="img/webclip.png" rel="apple-touch-icon">
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    // Consent Mode V2 : declaration par defaut (doit preceder tout script Google)
-    gtag('consent', 'default', {
-        'ad_storage': 'granted',
-        'analytics_storage': 'granted',
-        'ad_user_data': 'granted',
-        'ad_personalization': 'granted',
-        'security_storage': 'granted',
-        'wait_for_update': 500
-    });
-  </script>
   <style>.lp-parcours{margin:0 0 12px;font-size:14px;line-height:1.4;color:#4a5868}.lp-parcours strong{font-weight:700}</style>
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',"GTM-WMVZJKS");</script>
 </head>
 <body class="body-patrimoine">
-  <div class="w-embed w-iframe"><!--  Google Tag Manager (noscript)  --></div>
+  <div class="w-embed w-iframe"><!--  espace reserve pour l'embed (sans GTM)  --></div>
   <div class="pat-page">
     <div class="pat-header">
       <a href="#logo" class="pat-logo-link" aria-label="ComparateurPro — accueil">
@@ -42,13 +28,14 @@
     </div>
 
     <div class="pat-hero">
-      <div class="pat-hero-bg" aria-hidden="true"><img src="img/hero-patrimoine.jpg" loading="eager" width="1600" alt="" class="pat-hero-img"></div>
+      <div class="pat-hero-bg" aria-hidden="true"><img src="img/hero-patrimoine.jpg" loading="eager" decoding="async" width="1600" height="1067" alt="" class="pat-hero-img" srcset="img/hero-patrimoine-800.jpg 800w, img/hero-patrimoine.jpg 1600w" sizes="(max-width: 960px) 100vw, 1600px"></div>
       <div class="pat-hero-grid">
         <div class="pat-hero-left">
           <div class="pat-eyebrow">Gestion de patrimoine</div>
           <h1 class="pat-heading">Faites le point sur votre<br>patrimoine avec un <span class="pat-clic">expert.</span></h1>
-          <div class="pat-paragraph">Répondez à quelques questions, et un expert en gestion de patrimoine vous accompagne pour identifier les pistes d&#x27;optimisation adaptées à votre situation : impôts, retraite, investissement et transmission.</div>
+          <div class="pat-paragraph">Répondez à quelques questions, directement sur votre <strong>téléphone</strong> ou votre <strong>ordinateur</strong> : un expert en gestion de patrimoine vous accompagne ensuite pour identifier les pistes d&#x27;optimisation adaptées à votre situation — impôts, retraite, investissement et transmission.</div>
           <ul class="pat-bullets">
+            <li>Formulaire rapide, adapté mobile et PC</li>
             <li>Accompagnement personnalisé</li>
             <li>Gratuit et sans engagement</li>
             <li>Vos données protégées</li>
@@ -61,7 +48,6 @@
               <div class="w-embed"><input type="hidden" value="" name="source">
                 <input type="hidden" value="" name="categorie">
                 <input type="hidden" value="1" name="coordonnee">
-                <input type="hidden" value="" name="gclid">
               </div>
 
               <div class="pat-progress" role="navigation" aria-label="Progression du formulaire">
@@ -223,13 +209,6 @@
                 </div>
               </div>
 
-              <input type="hidden" value="" name="gclid" id="gclid">
-              <input type="hidden" value="" name="user" id="user">
-              <input type="hidden" value="" name="msclkid" id="msclkid">
-              <input type="hidden" value="" name="fbclid" id="fbclid">
-              <input type="hidden" value="" name="gbraid" id="gbraid">
-              <input type="hidden" value="" name="wbraid" id="wbraid">
-              <input type="hidden" value="" name="ttclid" id="ttclid">
               <input type="hidden" value="" name="utm_source" id="utm_source">
               <input type="hidden" value="" name="utm_medium" id="utm_medium">
               <input type="hidden" value="" name="utm_campaign" id="utm_campaign">
@@ -302,7 +281,7 @@
 
     <section class="pat-accompagnement">
       <div class="pat-accomp-grid">
-        <div class="pat-accomp-img"><img src="img/accompagnement-patrimoine.jpg" loading="lazy" width="1200" alt="Un expert en gestion de patrimoine accompagnant son client lors d'un point de suivi" class="pat-accomp-img-el"></div>
+        <div class="pat-accomp-img"><img src="img/accompagnement-patrimoine.jpg" loading="lazy" decoding="async" width="1200" height="800" alt="Un expert en gestion de patrimoine accompagnant son client lors d'un point de suivi" class="pat-accomp-img-el" srcset="img/accompagnement-patrimoine-640.jpg 640w, img/accompagnement-patrimoine.jpg 1200w" sizes="(max-width: 960px) 100vw, 640px"></div>
         <div class="pat-accomp-text">
           <div class="pat-eyebrow pat-eyebrow-dark">Accompagnement</div>
           <h2 class="pat-heading-dark">Le point avec un expert, sur mesure</h2>
