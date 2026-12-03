@@ -748,6 +748,51 @@ a {
   .civilite-email-tel { grid-template-columns: 1fr 1fr; }
 }
 
+
+/* ---------- Point 3 : améliorations design Android (mobile) + PC (desktop) ---------- */
+@media (max-width: 959px) {
+  /* Lisibilité Android : texte confortable, espacement généreux */
+  body.body-patrimoine { font-size: 17px; line-height: 1.55; }
+  .pat-hero { padding: 22px 16px 34px; }
+  .pat-paragraph { font-size: 17px; line-height: 1.6; }
+  .pat-bullets li { font-size: 15.5px; }
+  .pat-radio-button-label, .radio-button-label { font-size: 16px; }
+  .radio-btn { min-height: 50px; padding: 12px 14px; }
+  .pat-input, .email, .name, .phone { padding: 14px 14px; font-size: 16px; }
+  .pat-btn, .pat-btn-prev, .pat-btn-next, .pat-btn-light { min-height: 52px; }
+  .pat-step-card, .pat-reas-card { padding: 20px 18px; }
+  .pat-step-text { font-size: 15.5px; }
+  /* Formulaire en haut : ancrage lisible juste sous le header */
+  .pat-form-block { box-shadow: 0 14px 36px rgba(7, 31, 58, .3); }
+}
+
+/* PC (desktop) : hiérarchie plus marquée */
+@media (min-width: 960px) {
+  .pat-hero-grid { align-items: start; }
+  .pat-heading { font-size: 54px; line-height: 1.1; }
+  .pat-paragraph { font-size: 18.5px; }
+  .pat-heading-dark { font-size: 34px; }
+  .pat-step-card, .pat-reas-card { padding: 32px 28px; }
+  .pat-step-title { font-size: 18px; }
+  .pat-step-text { font-size: 16px; }
+  .pat-radio-button-label, .radio-button-label { font-size: 16.5px; }
+  .radio-btn { min-height: 52px; }
+}
+/* ---------- Mobile : formulaire en haut ---------- */
+@media (max-width: 959px) {
+  /* Le formulaire doit être visible en premier et en haut sur mobile
+     (point 5) : on l'insère avant le bloc hero via order. */
+  .pat-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .pat-hero-left {
+    order: 2;
+  }
+  .pat-form-grid {
+    order: 1;
+  }
+}
+
 /* ---------- Desktop (≥ 960px) ---------- */
 @media (min-width: 960px) {
   body.body-patrimoine { font-size: 17.5px; }

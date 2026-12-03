@@ -173,7 +173,7 @@ test(`${site} : payload CRM complet (réponses, tracking, formId)`, async () => 
   assert.match(payload.data.autre_info_fj, /épargner régulièrement\s*:\s*Oui/);
   assert.match(payload.data.autre_info_fj, /objectif principal\s*:\s*Réduire mes impôts/);
   assert.equal(payload.data.source, 'campagne-test');
-  assert.equal(payload.data.gclid, 'abc123');
+  assert.equal(payload.data.gclid, undefined, 'le gclid (clic) doit être retiré (point 4)');
   assert.equal(payload.data.telephone, '0607080910');
   assert.equal(payload.data.telephone_verifie, 'oui');
   assert.equal(payload.data.mail, 'test@example.test');
@@ -218,19 +218,20 @@ test(`${site} : honeypot rempli → pas d’envoi`, async () => {
   assert.equal(c.requests.filter(r => r.kind === 'crm').length, 0, 'le honeypot doit bloquer l’envoi');
 });
 
-test(`${site} : tracking — événements GTM et champs de source`, async () => {
+test(`${site} : tracking — GTM retiré, source utm/ltm conservée`, async () => {
   const c = await setup();
   await remplir(c);
   c.sheet(true);
   await envoyerCode(c); c.sms({ status: 200, body: { success: true } }); await verifier(c);
   await soumettre(c);
-  const events = c.w.dataLayer.filter(e => e && e.event);
-  assert.ok(events.some(e => e.event === 'formulaire_lead'), 'événement formulaire_lead doit être poussé');
-  const lead = events.find(e => e.event === 'formulaire_lead');
-  assert.equal(lead.lead_source, 'campagne-test');
-  assert.equal(lead.gclid, 'abc123');
+  // Point 4 : la fonctionnalité GTM est retirée — aucun événement n'est poussé.
+  const events = (c.w.dataLayer || []).filter(e => e && e.event);
+  assert.equal(events.length, 0, 'aucun événement GTM ne doit être poussé (retrait point 4)');
+  // Le tracking de source (utm/ltm) reste opérationnel pour le CRM / Sheets.
   const insp = c.w.lpTracking.inspect();
   assert.equal(insp.values.utm_source, 'campagne-test');
+  assert.equal(insp.values.ltm_typ, 'patrimoine');
+  assert.equal(insp.values.gclid, undefined, 'le gclid (clic) doit être absent du tracking');
 });
 
 test(`${site} : conservation des réponses après « Précédent »`, async () => {
