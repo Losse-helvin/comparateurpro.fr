@@ -738,7 +738,180 @@ input[type="submit"].bouton-valider,
   background: #000;
 }
 
-/* ---------- Footer ---------- */
+/* ---------- HERO : CTA + sous-titre ---------- */
+.pat-cta-hero {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 22px;
+  min-height: 52px;
+  padding: 14px 26px;
+  border-radius: 12px;
+  font-family: var(--pat-font-titre);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--pat-dore);
+  color: #1a1a1a;
+  border: none;
+  transition: background .15s ease, transform .1s ease;
+}
+
+.pat-cta-hero:hover {
+  background: #e6c21f;
+}
+
+.pat-cta-hero:active {
+  transform: scale(.98);
+}
+
+/* ---------- Sous-titre de section + note de credibilite ---------- */
+.pat-section-sub {
+  max-width: 680px;
+  margin: 12px auto 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--pat-gris);
+}
+
+.pat-note-cred {
+  max-width: 760px;
+  margin: 22px auto 0;
+  padding: 14px 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--pat-gris);
+  background: var(--pat-gris-clair);
+  border-left: 3px solid var(--pat-rouge);
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* ---------- Section contenu patrimonial ---------- */
+.pat-patrimoine {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 44px 16px;
+  background: var(--pat-gris-clair);
+}
+
+.pat-patrimoine-col {
+  margin-top: 30px;
+}
+
+.pat-patrimoine-h {
+  font-family: var(--pat-font-titre);
+  font-size: 19px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  color: var(--pat-rouge);
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--pat-gris-bord);
+}
+
+.pat-patrimoine-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.pat-patrimoine-card {
+  background: var(--pat-blanc);
+  border: 1px solid var(--pat-gris-bord);
+  border-radius: 12px;
+  padding: 20px 20px;
+  box-shadow: 0 4px 14px rgba(50, 50, 50, .05);
+}
+
+.pat-patrimoine-t {
+  font-family: var(--pat-font-titre);
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  color: var(--pat-bleu);
+  margin-bottom: 8px;
+}
+
+.pat-patrimoine-d {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--pat-gris);
+}
+
+/* ---------- FAQ ---------- */
+.pat-faq {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 44px 16px;
+}
+
+.pat-faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.pat-faq-item {
+  background: var(--pat-gris-clair);
+  border: 1px solid var(--pat-gris-bord);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.pat-faq-item[open] {
+  border-color: var(--pat-rouge);
+  box-shadow: 0 4px 14px rgba(50, 50, 50, .06);
+}
+
+.pat-faq-q {
+  font-family: var(--pat-font-titre);
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  color: var(--pat-noir);
+  padding: 16px 20px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pat-faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.pat-faq-q::after {
+  content: "+";
+  font-family: var(--pat-font-titre);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pat-rouge);
+  flex-shrink: 0;
+  transition: transform .15s ease;
+}
+
+.pat-faq-item[open] .pat-faq-q::after {
+  content: "−";
+}
+
+.pat-faq-a {
+  padding: 0 20px 18px;
+  color: var(--pat-gris);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.pat-faq-a p {
+  margin: 0;
+}
+
+/* ---------- Tablette (≥ 640px) ---------- */
 .pat-footer {
   padding: 26px 16px;
   background: var(--pat-noir);
@@ -769,7 +942,8 @@ input[type="submit"].bouton-valider,
 @media (min-width: 640px) {
   .pat-heading { font-size: 40px; }
   .pat-steps-3 { grid-template-columns: repeat(3, 1fr); }
-  .pat-reassurance-grid { grid-template-columns: repeat(3, 1fr); }
+  .pat-reassurance-grid { grid-template-columns: repeat(2, 1fr); }
+  .pat-patrimoine-grid { grid-template-columns: repeat(2, 1fr); }
   .civilite-email-tel { grid-template-columns: 1fr 1fr; }
 }
 
@@ -836,8 +1010,15 @@ input[type="submit"].bouton-valider,
   .pat-qtitle { font-size: 21px; }
   .pat-fonctionnement,
   .pat-reassurance,
-  .pat-accompagnement { padding: 72px 24px; }
+  .pat-accompagnement,
+  .pat-patrimoine,
+  .pat-faq { padding: 72px 24px; }
   .pat-heading-dark { font-size: 32px; }
+  .pat-section-sub { font-size: 16.5px; }
+  .pat-patrimoine-h { font-size: 20px; }
+  .pat-patrimoine-t { font-size: 17px; }
+  .pat-faq-q { font-size: 17px; }
+  .pat-faq-a { font-size: 15.5px; }
   .pat-step-card,
   .pat-reas-card { padding: 30px 26px; }
   .pat-accomp-grid {
