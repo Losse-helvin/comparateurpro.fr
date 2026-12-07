@@ -100,3 +100,45 @@ résultats antérieurs (4 échecs préexistants sur la LP
    complet utilisateur.
 
 _Aucun partenaire, certification, garantie, chiffre ou témoignage inventé._
+
+## --- Optimisation marketing, UX/UI et conversion (mission) ---
+
+Date : 2026-12-03
+Branche : arena/3fd27027-comparateurpro-fr
+
+### A. Proposition de valeur — HERO
+- Titre impactant : « Votre bilan patrimonial gratuit, avec un conseiller spécialisé. »
+- Sous-titre bénéfices : impôts, retraite, immobilier, transmission + préparation 2027.
+- Bullets raccourcis et orientés bénéfices (bilan gratuit, conseiller dédié, sans engagement).
+- Ajout d'un CTA « Commencer mon bilan gratuit → » (pat-cta-hero) pointant vers le formulaire.
+
+### B. Réassurance et crédibilité
+- Section reassurance enrichie : 4 cartes répondant aux questions du prospect
+  (gratuit/sans engagement, qui contacte, déroulement étape par étape, données protégées).
+- Ajout d'une note de crédibilité signalant que les partenaires/labels/certifications
+  nécessitent validation : aucun logo, chiffre ou témoignage inventé.
+
+### C. Contenu patrimonial (nouvelle section)
+- Section « Solutions patrimoniales » : 7 dispositifs synthétiques
+  - Immobilier & fiscalité : Relance Logement (sous réserve de confirmation réglementaire),
+    Denormandie, LMNP, Déficit foncier.
+  - Épargne & retraite : PER, Assurance-vie, PEA.
+- Chaque carte : fonctionnement bref + intérêt potentiel + conditions/limites.
+- Note : contenu informatif, pas de conseil personnalisé ni de promesse de résultat.
+
+### D. FAQ (nouvelle section)
+- 9 questions objection-levantes sous forme d'accordéon accessible (details/summary).
+
+### E. UX/UI
+- Styles CTA hero, sous-titres, notes crédibilité, cartes patrimoine, FAQ.
+- Responsive adapté : grilles 2 colonnes (tablette) + desktop.
+
+### Fonctionnalités préservées
+- Formulaire complet (9 étapes, Q1-Q5, Q4a conditionnel), CRM, notifications,
+  validations, navigation, indicateur de progression, tracking URL, scripts intacts.
+- V1 n'avait pas de GTM/GA4 : état conservé (rien ajouté, rien inventé).
+
+### Tests
+- tests/gestion-patrimoine.test.cjs : 10/10 pass.
+- Serveur HTTP local : index + style.css → 200.
+- HTML valide : 5 sections équilibrées, 9 details FAQ équilibrés.
