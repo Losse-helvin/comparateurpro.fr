@@ -141,6 +141,11 @@ a {
   color: var(--pat-dore);
 }
 
+.pat-copy-highlight {
+  color: var(--pat-dore);
+  font-weight: 700;
+}
+
 .pat-paragraph {
   margin: 16px 0 0;
   font-size: 16.5px;
@@ -795,6 +800,50 @@ input[type="submit"].bouton-valider,
   margin: 0 auto;
   padding: 44px 16px;
   background: var(--pat-gris-clair);
+}
+
+.pat-comparer {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.pat-comparer-card {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 52px);
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--pat-gris-bord);
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(7, 31, 58, .08);
+}
+
+.pat-comparer-card .pat-heading-dark {
+  max-width: 760px;
+  font-size: clamp(26px, 3.2vw, 36px);
+  line-height: 1.2;
+}
+
+.pat-comparer-card .pat-section-sub {
+  max-width: 720px;
+  margin-top: 18px;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.pat-cta-row {
+  display: flex;
+  justify-content: center;
+  margin: 22px auto 0;
+  padding: 0 16px;
+}
+
+.pat-cta-row-last {
+  margin-top: 28px;
+}
+
+#pat-form-anchor {
+  scroll-margin-top: 20px;
 }
 
 .pat-patrimoine-col {
