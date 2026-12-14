@@ -71,8 +71,12 @@ test('la section solutions contient le nouveau contenu demandé et les textes ob
   const dom = new JSDOM(html);
   const section = dom.window.document.querySelector('.pat-comparer');
   assert.ok(section);
-  assert.match(section.textContent, /Bien gérer son patrimoine, c’est être bien conseillé et avoir la liberté de comparer\./);
-  assert.match(section.textContent, /Assurance-vie, PER individuel \(PERin\), immobilier/);
+  const accroche = section.querySelector('.pat-heading-dark strong');
+  const descriptif = section.querySelector('.pat-section-sub em');
+  assert.equal(accroche?.textContent,
+    'Bien gérer son patrimoine, c’est être bien conseillé et avoir la liberté de comparer.');
+  assert.equal(descriptif?.textContent,
+    'Assurance-vie, PER individuel (PERin), immobilier : comparez les offres de différentes compagnies spécialisées en épargne et gestion de patrimoine pour choisir les solutions les plus adaptées à vos objectifs patrimoniaux et fiscaux.');
   assert.doesNotMatch(html, /Des solutions à étudier selon votre situation/);
   assert.doesNotMatch(html, /pas des recommandations personnalisées/);
   dom.window.close();
