@@ -63,6 +63,22 @@ test(`${site} : LP complete avec son propre formulaire`, async () => {
   assert.ok(c.etapes.length >= 9, 'etape multiple presente');
 });
 
+test(`${site} : hero fiscal actualisé et CTA dirigés vers le formulaire`, async () => {
+  const c = await setup();
+  const title = c.w.document.querySelector('.titre-15-assurance');
+  const subtitle = c.w.document.querySelector('.titre-16-assurance');
+  assert.equal(title.textContent.trim(), 'Faites le point sur votre patrimoine avant le 31 décembre');
+  assert.ok(subtitle.querySelector('.benefice-fiscal'), 'bénéfice fiscal mis en évidence');
+  assert.equal(subtitle.querySelector('.benefice-fiscal').textContent,
+    'réduire votre impôt sur les revenus de 2026');
+  const ctas = Array.from(c.w.document.querySelectorAll('a.patrimoine-cta'));
+  assert.equal(ctas.length, 3, 'CTA répartis à plusieurs endroits de la page');
+  for (const cta of ctas) {
+    assert.equal(cta.getAttribute('href'), '#formulaire-patrimoine');
+    assert.ok(c.w.document.querySelector(cta.getAttribute('href')), 'destination du CTA présente');
+  }
+});
+
 test(`${site} : pas de GTM / click IDs (point 4)`, async () => {
   const c = await setup();
   const html = fs.readFileSync(path.join(root, site, 'index.html'), 'utf8');
