@@ -10967,3 +10967,68 @@ input[type="submit"].bouton-valider:active {
       font-size : 16px !important;
     }
 }
+/* LP Patrimoine V2 — mise en avant du bénéfice fiscal et CTA de conversion */
+.titre-15-assurance {
+  margin: 0;
+}
+
+.titre-16-assurance {
+  margin-bottom: 0;
+}
+
+.benefice-fiscal {
+  color: #0072cc;
+  font-weight: 700;
+}
+
+.patrimoine-cta-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 24px 20px;
+  background-color: #f5f5f5;
+}
+
+.patrimoine-cta {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 12px 28px;
+  border-radius: 4px;
+  color: #000;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.35;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.patrimoine-cta:hover,
+.patrimoine-cta:focus-visible {
+  background-color: #ffd23f;
+  transform: translateY(-1px);
+}
+
+.patrimoine-cta:focus-visible {
+  outline: 3px solid #0072cc;
+  outline-offset: 3px;
+}
+
+@media screen and (max-width: 767px) {
+  .patrimoine-cta-wrap {
+    padding: 20px 16px;
+  }
+
+  .patrimoine-cta {
+    width: 100%;
+    padding: 12px 16px;
+  }
+
+  .titre-15-assurance {
+    line-height: 1.25;
+  }
+
+  .benefice-fiscal {
+    display: inline;
+  }
+}
